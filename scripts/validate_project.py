@@ -4,6 +4,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from zipfile import BadZipFile
+if __package__:
+    from .approved_pages import binding, observe
+else:
+    from approved_pages import binding, observe
 
 
 def validate(data, base, delivery=False):
@@ -61,6 +66,11 @@ def validate(data, base, delivery=False):
     if delivery:
         check(bool(sources) and bool(slides), 'Delivery requires sources and slides')
         check(bool(data.get('manifest')) and (base / data['manifest']).is_file(), 'Canonical manifest missing')
+        stamp = None
+        try:
+            stamp = binding(data,base)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            errors.append('主稿交接未通过 '+str(exc))
         requested = data.get('requested_formats', [])
         check(all(f in ('html', 'pdf', 'pptx', 'zip') for f in requested), 'Unsupported requested format')
         artifacts = data.get('artifacts', [])
@@ -75,12 +85,19 @@ def validate(data, base, delivery=False):
             check(p.is_file(), f'{label}: file missing')
             if p.is_file():
                 check(hashlib.sha256(p.read_bytes()).hexdigest() == a.get('sha256'), f'{label}: changed file hash')
+            check(bool(stamp) and a.get('manifest_sha256') == stamp, f'{label}: stale or missing master binding')
+            if stamp and p.is_file():
+                try:
+                    observed = observe(p,label,expected)
+                    warnings.append(f'{label}: 仅核对 '+observed)
+                except (ValueError, OSError, TypeError, AttributeError, KeyError, IndexError, RuntimeError, BadZipFile, ImportError) as exc:
+                    errors.append(f'{label}: 未完成成品独立核对 '+str(exc))
             check(a.get('revision') == data['revision'], f'{label}: stale revision')
             check(a.get('slides') == expected, f'{label}: slide count/order/title mismatch')
             check(a.get('visual_review') == 'passed', f'{label}: visual inspection incomplete')
         site = data.get('site')
         if site:
-            check(bool(site.get('url')) and site.get('revision') == data['revision'] and site.get('verified') is True, 'Site unverified or stale')
+            check(bool(stamp) and site.get('manifest_sha256')==stamp and bool(site.get('url')) and site.get('revision') == data['revision'] and site.get('verified') is True, 'Site unverified or stale')
     return errors, warnings
 
 
@@ -90,11 +107,11 @@ def main():
     parser.add_argument('--delivery', action='store_true')
     args = parser.parse_args()
     try:
-        errors, warnings = validate(json.loads(args.register.read_text()), args.register.resolve().parent, args.delivery)
+        errors, warnings = validate(json.loads(args.register.read_text(encoding='utf-8-sig')), args.register.resolve().parent, args.delivery)
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         print(json.dumps({'input_error': str(exc)}, ensure_ascii=False))
         return 2
-    print(json.dumps({'errors': errors, 'warnings': warnings, 'scope': 'metadata/files only; actual visual inspection required'}, ensure_ascii=False, indent=2))
+    print(json.dumps({'errors': errors, 'warnings': warnings, 'scope': 'approved source, file identity and readable page structure only; independent visual inspection required'}, ensure_ascii=False, indent=2))
     return 1 if errors else 0
 
 

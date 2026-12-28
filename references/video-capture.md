@@ -4,7 +4,7 @@
 
 Use only the designated source and currently permitted tools. Respect connector-first rules, browser authorization and security rejections; this workflow grants no access or bypass permission. Report a failure at its observed stage, not as a blanket inability to watch the service.
 
-1. Open the exact designated Bilibili page. Distinguish a page-loading failure from an absent player.
+1. Open only the exact video page designated by the user. Distinguish a page-loading failure from an absent player.
 2. Confirm actual playback using advancing player time and changing pictures. A loaded page, poster or transcript is not proof of playback.
 3. Inspect the available quality and actual loaded stream resolution through supported controls. Distinguish playable lower-quality video from a login restriction on higher quality.
 4. When login is required, follow the tool's authentication guidance and supported user handoff. Never ask for passwords in chat. After user completion, reuse the same authorized session and recheck playback/quality without another redundant permission request.

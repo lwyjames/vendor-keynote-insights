@@ -1,41 +1,51 @@
-# 厂商发布会洞察演示文稿工作流
+# 友商报告的制作和核对
 
-这份工作流只列出**你需要提供、审阅或决定的内容**。使用前请确认账号已安装两个个人 skill：[`@vendor-keynote-insights`](https://github.com/lwyjames/vendor-keynote-insights) 和 [`@presentation-storyboard-governance`](https://github.com/lwyjames/presentation-storyboard-governance)。GitHub 仓库保存的是源文件，不会自动安装到账号。使用时只需调用前者；后者与系统自带的 `@Presentations` 会在内部衔接。
+## 1　确定问题与证据
 
-## 开始前准备
+提供讲解词、核心问题、每个问题的篇幅，以及希望使用的视频和官网。只用已获授权的来源。涉及特定产品或平台的启示时，说明希望比较的对象。缺少视频时可分析已有文字，不宣称完成画面核对。
 
-1. **讲解词（必选）**：提供可读取的文字文件或粘贴完整内容，检查产品名、数字和明显的识别错误，尽量保留视频时间点。B 站视频的讲解词可通过得到大脑获取；YouTube 视频可使用 [Youtube to Transcript](https://youtubetotranscript.com/) 等在线工具。
-2. **视频与官网来源**：如有 B 站视频，请提供准确链接；同时列出产品官网、官方新闻通稿等网址。若只有 YouTube 视频及讲解词，请另提供可用于配图的官方画面来源。
-3. **竞争分析资料（按需）**：若要分析对华为或 HarmonyOS 的威胁与建议，建议补充相关产品官网、官方通稿或发布会讲解词。
+> 只用附上的讲解词和指定官网，比较两项功能的目标受众。每项两页正文，另计封面、目录和章节封面。先给逐页草稿，区分证据和推断。
 
-## Step 01 指定分析任务
+## 2　审阅同一份逐页清单
 
-**你需要决定：** 核心问题、每个问题约多少**正文页**，以及要使用的讲解词、视频和官网来源。整套封面、内容目录和各章节封面默认在正文页数之外另计；如有固定总页数，请说明如何计算。受众、视觉风格与最终交付格式可在此时指定；未指定色彩时默认浅色背景。
+报告使用 Storyboard_Manifest.md。每页保留稳定 ID，修改意见回到清单。按 ID 关联证据，展示给读者的版本以观点和视觉意图为主。只有当前整稿得到明确确认后，才能进入受控成品制作。
 
-**提示词示例：**
+## 3　同步批准页表
 
-> 使用 `@vendor-keynote-insights` 分析〔发布会〕。核心问题 1：〔问题〕，约〔正文页数〕页；核心问题 2：〔问题〕，约〔正文页数〕页。讲解词：〔附件或全文〕；视频：〔指定链接〕；官网：〔指定网址〕。〔若需华为／HarmonyOS 竞争分析，附相关资料及具体问题。〕请先交付逐页 `Storyboard_Manifest.md` 草稿供我审阅。最终交付〔HTML／PPTX／PDF／离线 ZIP；可稍后决定〕。
+以下操作由助手或维护者在具备所需工具的环境中完成。所有输入使用工作副本。从本仓库根目录运行，变量 CHECK 指向内容统筹的 validate_storyboard_manifest.py，MASTER 为清单，MAP 为新的输出路径，REGISTER 为当前项目登记表，FILE 为成品。各变量均用绝对路径。先按[登记约定](references/register-contract.md)填写指定资料和目标格式。
 
-**你会收到：** 一份逐页 `Storyboard_Manifest.md` 草稿和简短的洞察主线摘要。
+```sh
+python3 -B "$CHECK" "$MASTER" --require-approved --page-map "$MAP"
+python3 -B scripts/approved_pages.py sync "$REGISTER" "$MAP"
+```
 
-## Step 02 审阅修改
+每条命令成功才继续。旧版仅含 slides 的页表需要重新生成，不能手动补批准信息。试算时不写入。若出现停用页，先迁移它的证据。核实清单身份、页序和工作副本，获得写入授权后才应用。
 
-针对草稿指出要改的观点、页面、篇幅或顺序。可以多轮修改，始终使用同一份 Manifest。
+```sh
+python3 -B scripts/approved_pages.py sync "$REGISTER" "$MAP" --apply
+python3 -B scripts/validate_project.py "$REGISTER"
+```
 
-> 请把〔页面或观点〕改为〔具体意见〕，更新 `Storyboard_Manifest.md` 草稿供我再审阅。
+## 4　检查实际成品
 
-## Step 03 批准并制作
+先对实际成品作独立观察。HTML 每页用 data-storyboard-id 和可见标题，ZIP 仅保留一个 index.html。PPTX 的每页备注含唯一 STORYBOARD_ID 标记。PDF 检查可读的页首标题和页数，不能据此断定隐藏 ID。图像化标题、动态页面和缺少解析器的情况应如实记录。
 
-满意后，**明确批准一个草稿版本**，并指定尚未确定的交付格式。
+```sh
+python3 -B scripts/approved_pages.py compare "$MASTER" "$MAP" "$FILE"
+```
 
-> 我批准 `Storyboard_Manifest.md` 的〔版本号〕。请按批准版制作〔HTML／PPTX／PDF〕。
+若核对通过，用实际观测得到的有序 id、title 数组作为 OBSERVED。FORMAT 取 html、zip、pptx 或 pdf。禁止复制预期清单冒充实际观测。下列登记操作会更新项目工作副本，记录新文件后视觉检查状态回到 pending。
 
-如果一开始提供的就是已批准的 Storyboard，可直接要求按批准版制作。已有视觉风格会沿用；没有时，你只需审阅一次封面、内容页和比较页的代表样张。后续制作与交接会继续完成。
+```sh
+python3 -B scripts/record_artifact.py "$REGISTER" "$FORMAT" "$FILE" --slides "$OBSERVED"
+```
 
-## Step 04 反馈并验收
+逐页检查清晰度、内容完整性、图片证据和布局。只将确已通过的对应版本标记为 passed。所有目标格式复核后再检查交付条件。
 
-发现问题时，指出页面和具体偏差即可：
+```sh
+python3 -B scripts/validate_project.py "$REGISTER" --delivery
+```
 
-> 请修正第〔页码或 slide_id〕页的〔具体问题〕，并检查全篇是否有同类问题。
+若主稿、资产或文件版本变化，复查受影响项并重新登记。保留历史证据和原始文件。站点发布和外发须有相应授权。
 
-修改完成后，你会收到更新的交付文件及简短检查结果。若有新的视频、官网来源或内容方向变化，直接在反馈中提供；不必重启整个流程。
+[返回说明](README.md)

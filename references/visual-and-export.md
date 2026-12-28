@@ -10,7 +10,7 @@
 
 ## Diagram and slide composition
 
-Default conceptual/scenario/strategic visuals to 创建图像-generated PNGs and compose them with separately typeset titles and viewpoint/body copy. Editable diagram elements are not required. Use deterministic drawing for exact values, labels, process dependencies or other precise information; it may also be embedded as a PNG. Preserve genuine product/UI source imagery separately.
+Use available, authorized illustrations for conceptual, scenario and strategic visuals and compose them with separately typeset titles and viewpoint/body copy. Editable diagram elements are not required. Use deterministic drawing for exact values, labels, process dependencies or other precise information; it may also be embedded as a PNG. Preserve genuine product/UI source imagery separately.
 
 Before placing a generated visual, establish a consistent palette, style, aspect ratio and reserved text space. After composition, inspect whether it supports the headline, remains readable at slide size, and aligns with the copy without crowding. Refine the asset or layout as needed. Record illustrations internally as explanatory visuals, never as factual evidence.
 
