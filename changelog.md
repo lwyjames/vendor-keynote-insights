@@ -6,7 +6,8 @@
 
 ### 2026-12-29 · 使用文档
 
-- [工作流指导书](collaboration-workflow.md)。明确 --slides 需要 JSON 文件路径，补充观测文件样例和登记后的复核步骤。
+- 指导书仅保留使用者需要准备、提问、选择、修改和验收的步骤。技术示例移至[维护者复测资料](docs/release-checklist.md)。
+- [工作流指导书](collaboration-workflow.md)。补充报告改稿和验收示例。维护资料明确 `--slides` 需要 JSON 文件路径，并列出登记步骤。
 - 增加[发行前指导书核查清单](docs/release-checklist.md)，记录后续变更对使用步骤的影响。本次仅更新文档。
 
 ### 功能与兼容性
