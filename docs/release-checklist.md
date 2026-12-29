@@ -92,3 +92,10 @@ python3 -B scripts/validate_project.py "$REGISTER" --delivery
 - **找不到文件**　核对 `OBSERVED` 指向的文件是否存在。直接传数组字符串会被当作文件名。
 - **页表被拒绝**　确认主稿的项目、修订、内容和批准范围，使用配套[内容统筹](https://github.com/lwyjames/presentation-storyboard-governance)重新生成整稿页表，失败时停用旧表。
 - **解析器缺失**　Python 脚本核对 HTML 和 ZIP 需 lxml，PDF 需 PyMuPDF，PPTX 需 python-pptx。缺少相应环境时可交分析草稿，另列未验格式。
+
+## 新手入口和候选包复核
+
+- [ ] 用未登录 GitHub 的窗口从首页下载单项 ZIP，确认大小和摘要与 [下载清单](https://github.com/lwyjames/vendor-keynote-insights/blob/main/downloads/README.md) 一致，能找到指导书和练习。
+- [ ] 解压后顶层只有 `vendor-keynote-insights`，下一层直接包含 SKILL.md 和配套文件。排除仓库设置与 downloads 目录，勿重复压入旧包。候选包在 agents/openai.yaml 的 policy.products 中仅略去当前本地读取器无法识别的 api 值，保留 chatgpt、codex 和 atlas。源码中的平台声明保持原样。该候选包不用于验证 API 接入。
+- [ ] 用空白账号分别验证 ChatGPT 和 WorkBuddy，记录平台、版本、账号权限、上传提示、名称、启用状态和实际调用证据。用首页原题先试一次，再在同一对话只改一处，记录用时和偏差。不能仅凭本地加载或相似回答判定通过。
+- [ ] 每次修改指导书、示例或能力后，重新检查题面、资源、依赖和安装包。变更包名并更新首页、校验值及验收状态。仅对已实测的平台说明兼容性。

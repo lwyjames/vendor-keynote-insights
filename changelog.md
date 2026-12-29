@@ -4,6 +4,11 @@
 
 ## 未发布
 
+### 2026-12-29 · 新手体验 RC1
+
+- 首页提供[单项候选 ZIP](https://github.com/lwyjames/vendor-keynote-insights/raw/refs/heads/main/downloads/vendor-keynote-insights-20261229-rc1.zip)、两个平台的导入入口及两轮练习。候选包通过离线检查，尚未经两端真实账号验收。
+- 区分单项练习和逐页报告所需的配套工具。
+
 ### 2026-12-29 · 使用文档
 
 - 指导书仅保留使用者需要准备、提问、选择、修改和验收的步骤。技术示例移至[维护者复测资料](docs/release-checklist.md)。
