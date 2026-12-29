@@ -2,6 +2,8 @@
 
 原名 Vendor Keynote Insights。技术名为 `vendor-keynote-insights`。根据指定发布会的讲解词、视频和官网，区分已公布事实、现场演示、未来计划和分析推断，按需形成可追溯的报告。
 
+**[工作流指导书](collaboration-workflow.md)**　从两句话区分事实和计划，再检查实际交付物。
+
 ## 先做分析
 
 > 只根据我提供的讲解词，找出这场发布会面向的主要用户。把明确表述和你的推断分开，列出还缺哪些证据。暂时不制作演示文稿。
@@ -24,4 +26,4 @@
 
 升级时将 approved_pages.py、record_artifact.py 和 validate_project.py 作为一个版本使用。旧项目先备份，重新从获批整稿生成页表并试算，再按需迁移。旧成品的检查记录不能自动算作新版本已验收。回退时恢复配套源码和迁移前的备份，保留新增工作。
 
-[完整协作步骤与命令](collaboration-workflow.md) · [更新记录](changelog.md)
+[更新记录](changelog.md) · [发行前指导书核查清单](docs/release-checklist.md)
